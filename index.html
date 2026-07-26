@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favorite Human ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow-x:hidden;
+background:linear-gradient(135deg,#ffd6e7,#fff7d6,#d6f4ff);
+animation:bg 10s infinite alternate;
+}
+
+@keyframes bg{
+from{filter:hue-rotate(0deg);}
+to{filter:hue-rotate(25deg);}
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:55px;
+color:#ff4d88;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:22px;
+max-width:700px;
+color:#444;
+line-height:1.7;
+}
+
+button{
+margin-top:40px;
+padding:18px 40px;
+font-size:20px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:#ff4d88;
+color:white;
+transition:.4s;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+button:hover{
+transform:scale(1.08);
+background:#ff2b6d;
+}
+
+.section{
+padding:100px 20px;
+text-align:center;
+}
+
+.cards{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+margin-top:40px;
+}
+
+.card{
+background:white;
+width:280px;
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px) rotate(2deg);
+}
+
+.card span{
+font-size:70px;
+}
+
+.card h2{
+margin:20px 0;
+color:#ff4d88;
+}
+
+.final{
+padding:120px 20px;
+text-align:center;
+background:white;
+}
+
+.final h1{
+font-size:50px;
+color:#ff4d88;
+}
+
+.final p{
+font-size:22px;
+margin-top:20px;
+color:#555;
+max-width:800px;
+margin-inline:auto;
+line-height:1.8;
+}
+
+#dog{
+font-size:120px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+50%{
+transform:translateY(-20px);
+}
+}
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:float 7s linear infinite;
+opacity:.8;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) scale(.5);
+opacity:0;
+}
+20%{opacity:1;}
+100%{
+transform:translateY(-120vh) scale(1.5);
+opacity:0;
+}
+}
+
+.hidden{
+display:none;
+font-size:28px;
+margin-top:40px;
+color:#ff2b6d;
+font-weight:bold;
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+</style>
+
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<section class="hero">
+
+<div id="dog">🐶</div>
+
+<h1>To My Favorite Human ❤️</h1>
+
+<p>
+If I were a little puppy...
+I'd wait for you every day,
+wag my tail every time I saw you,
+and love you without keeping score.
+</p>
+
+<button onclick="showLove()">Pet The Puppy 🐾</button>
+
+<div id="message" class="hidden">
+🐶 "No matter what happens, thank you for every smile you've given me.
+I hope we can create many more together." ❤️
+</div>
+
+</section>
+
+<section class="section">
+
+<h1>Why You're Special ✨</h1>
+
+<div class="cards">
+
+<div class="card">
+<span>🐶</span>
+<h2>Your Smile</h2>
+<p>
+Your smile is my favorite place.
+</p>
+</div>
+
+<div class="card">
+<span>🦴</span>
+<h2>Your Kindness</h2>
+<p>
+You make ordinary days feel special.
+</p>
+</div>
+
+<div class="card">
+<span>❤️</span>
+<h2>Your Presence</h2>
+<p>
+Life feels brighter whenever you're around.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="final">
+
+<h1>I Just Want You To Know...</h1>
+
+<p>
+I can't promise a perfect relationship,
+because nobody is perfect.
+
+But I can promise honesty,
+respect,
+care,
+and love.
+
+Just like a loyal puppy,
+my heart always wishes the best for you.
+
+Whether we laugh,
+talk,
+or simply sit together in silence,
+those moments mean more to me than words can explain.
+
+Thank you for being part of my life.
+❤️
+</p>
+
+<br><br>
+
+<h2>🐾 Forever cheering for your happiness. 🐾</h2>
+
+</section>
+
+<script>
+
+function showLove(){
+
+document.getElementById("message").style.display="block";
+
+for(let i=0;i<60;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=Math.random()>0.5?"❤️":"🐶";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(4+Math.random()*5)+"s";
+
+heart.style.fontSize=(20+Math.random()*35)+"px";
+
+document.getElementById("hearts").appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
